@@ -61,9 +61,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: splrad/steward
-          ref: ${{ needs.controller.outputs.sha }}
+          ref: steward/validated-controller
+          fetch-depth: 0
           path: controller
           persist-credentials: false
+      - name: Verify and select the recorded controller
+        working-directory: controller
+        run: node scripts/product-controller.mjs checkout
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         env:
           MISE_SAFE: '1'
@@ -110,9 +114,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: ${{ needs.controller.outputs.sha }}
+          ref: steward/validated-controller
+          fetch-depth: 0
           path: controller
           persist-credentials: false
+      - name: Verify and select the recorded controller
+        working-directory: controller
+        run: node scripts/product-controller.mjs checkout
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         env:
           MISE_SAFE: '1'
@@ -169,9 +177,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: splrad/steward
-          ref: ${{ needs.controller.outputs.sha }}
+          ref: steward/validated-controller
+          fetch-depth: 0
           path: controller
           persist-credentials: false
+      - name: Verify and select the recorded controller
+        working-directory: controller
+        run: node scripts/product-controller.mjs checkout
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         env:
           MISE_SAFE: '1'
