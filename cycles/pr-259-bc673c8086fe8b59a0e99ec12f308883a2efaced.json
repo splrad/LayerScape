@@ -23,7 +23,32 @@
     }
   ],
   "requiredChannels": [],
-  "dispatches": [],
+  "dispatches": [
+    {
+      "requestKey": "75d921b06f0234c98b3d30f7699c17c2f6b9543c7b56e8c9876205ccdff8c71e",
+      "operationKey": "52000978e6c539307aa33b02ab15e1d0bd0129ed262dbcdbe584581ac29071ef",
+      "purpose": "build",
+      "workflowId": 410998652,
+      "ref": "steward/build/pr-259-bc673c8086fe8b59a0e99ec12f308883a2efaced",
+      "sourceSha": "bc673c8086fe8b59a0e99ec12f308883a2efaced",
+      "targetKey": "[3,410998652,\".github/workflows/steward-release-publish.yml\",\"steward/build/pr-259-bc673c8086fe8b59a0e99ec12f308883a2efaced\",\"bc673c8086fe8b59a0e99ec12f308883a2efaced\",\"bc673c8086fe8b59a0e99ec12f308883a2efaced\",\"build\",\"build\",[[\"root\",\"1.1.1\"]]]",
+      "inputs": {
+        "cycle_id": "pr-259-bc673c8086fe8b59a0e99ec12f308883a2efaced",
+        "operation_key": "52000978e6c539307aa33b02ab15e1d0bd0129ed262dbcdbe584581ac29071ef",
+        "source_sha": "bc673c8086fe8b59a0e99ec12f308883a2efaced",
+        "controller_sha": "f9acb4d0ea56998af9a8db5ac8171dac3329c912"
+      },
+      "inputDigest": "c08b70c7f8ca1e889de06cb4a01d8f74e6c9c57ff116e1dfbd636111b3a0659c",
+      "executionSha": "bc673c8086fe8b59a0e99ec12f308883a2efaced",
+      "sentAt": "2026-12-01T14:10:44.000Z",
+      "searchWindows": [],
+      "canonicalRunId": null,
+      "nativeResponseEvidencePath": null,
+      "continuationOfRunId": null,
+      "retryLimitEvidencePath": null,
+      "buildWorkflow": ".github/workflows/steward-release-publish.yml"
+    }
+  ],
   "publications": [],
   "channelFacts": [],
   "executionEvidence": [],
