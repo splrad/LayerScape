@@ -112,6 +112,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
+      pull-requests: read
       code-quality: write
     steps:
       - name: 下载本次构建的覆盖率报告
