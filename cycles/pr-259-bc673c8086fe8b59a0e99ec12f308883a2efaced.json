@@ -17,9 +17,28 @@
       "version": "1.1.1",
       "tag": "v1.1.1",
       "releaseId": null,
-      "assets": [],
-      "notesDigest": null,
-      "manifestDigest": null
+      "assets": [
+        {
+          "id": "file-094eda62151cdc566b57bc804ac70ef06e4cf389",
+          "path": "Fonts.zip",
+          "size": 6774370,
+          "sha256": "f5f50ca58aa9dd3deccfe95f64e1cf54665d7aa3217a4a184c35021301c5030f"
+        },
+        {
+          "id": "file-143d01660ff978cf4aeeb13c5bf26e08bfd3fb91",
+          "path": "LayerScape-v1.1.1.exe",
+          "size": 85803540,
+          "sha256": "32f0b11ff58d173ff20124c50167a702af9831f06e23a4e9a4521b0b32eccf07"
+        }
+      ],
+      "notesDigest": "31299ea144d2e969ebd0334ba520f56ce8cb7920b2df1b8e937648e963e96050",
+      "manifestDigest": "f7cfbe82a6c27d57bf2691daa437766bedcc396897d61028c0446679b37963f7",
+      "githubDelivery": {
+        "runId": 46664456590,
+        "attempt": 1,
+        "artifactId": 15496582013,
+        "digest": "sha256:2f5a77d4ba0cebdd885bcc5dd8db1213e01944f5af716f341950abfec7178a09"
+      }
     }
   ],
   "requiredChannels": [],
@@ -55,5 +74,6 @@
   "completionObservations": [],
   "completedEvidencePath": null,
   "repairOf": null,
-  "approvedRepairDecision": null
+  "approvedRepairDecision": null,
+  "officialDraftScopeDigest": "47a3edd1f578ee7ae2306837f58ca5e88817f93dfa58a3455f120affd58c7d88"
 }
