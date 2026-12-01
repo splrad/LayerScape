@@ -1,0 +1,34 @@
+{
+  "id": "pr-259-bc673c8086fe8b59a0e99ec12f308883a2efaced",
+  "prNumber": 259,
+  "sourceSha": "bc673c8086fe8b59a0e99ec12f308883a2efaced",
+  "controllerSha": "f9acb4d0ea56998af9a8db5ac8171dac3329c912",
+  "deliveryConfigSha": "e376b483a2aa2ae9f604e61202567a516159236a",
+  "buildWorkflow": ".github/workflows/steward-release-publish.yml",
+  "workflowDelivery": true,
+  "officialRelease": {
+    "headSha": "fd7fdaed101aa8e9ab000c1d17730dd7cd974af6",
+    "pullBodyDigest": "59379cfe017af002d48c13fae1d46e45194a7a1284c52ca9a5ee825611769dbb",
+    "bodyDigest": "31299ea144d2e969ebd0334ba520f56ce8cb7920b2df1b8e937648e963e96050"
+  },
+  "units": [
+    {
+      "id": "root",
+      "version": "1.1.1",
+      "tag": "v1.1.1",
+      "releaseId": null,
+      "assets": [],
+      "notesDigest": null,
+      "manifestDigest": null
+    }
+  ],
+  "requiredChannels": [],
+  "dispatches": [],
+  "publications": [],
+  "channelFacts": [],
+  "executionEvidence": [],
+  "completionObservations": [],
+  "completedEvidencePath": null,
+  "repairOf": null,
+  "approvedRepairDecision": null
+}
