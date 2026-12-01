@@ -8,7 +8,13 @@ concurrency:
   group: layerscape-channel-preflight
   cancel-in-progress: false
 jobs:
+  controller:
+    uses: splrad/steward/.github/workflows/product-controller.yml@steward/validated-controller
+    permissions:
+      actions: read
+      contents: read
   ghcr-metadata:
+    needs: controller
     if: github.repository == 'splrad/LayerScape' && github.repository_id == '1187527897' && github.ref == 'refs/heads/main'
     runs-on: windows-2025
     timeout-minutes: 10
@@ -19,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Verify dedicated metadata credential visibility

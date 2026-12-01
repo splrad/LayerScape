@@ -18,6 +18,9 @@ on:
         type: string
         required: false
         default: ''
+      controller_sha:
+        type: string
+        required: false
       input_digest:
         type: string
         required: true
@@ -27,11 +30,20 @@ concurrency:
   queue: max
   cancel-in-progress: false
 env:
-  STEWARD_CONTROLLER_SHA: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
   STEWARD_DOCS_SOURCE: ${{ vars.STEWARD_DOCS_SOURCE }}
   STEWARD_DOCS_UNIT: ${{ vars.STEWARD_DOCS_UNIT }}
 jobs:
+  controller:
+    uses: splrad/steward/.github/workflows/product-controller.yml@steward/validated-controller
+    permissions:
+      actions: read
+      contents: read
+    with:
+      frozen_sha: ${{ inputs.controller_sha }}
   select:
+    env:
+      STEWARD_CONTROLLER_SHA: ${{ needs.controller.outputs.sha }}
+    needs: controller
     if: github.repository_id == '1187527897'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
@@ -49,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
@@ -77,8 +89,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node controller/scripts/select-pages-source.mjs
   build:
+    env:
+      STEWARD_CONTROLLER_SHA: ${{ needs.controller.outputs.sha }}
     name: build/${{ needs.select.outputs.input_digest }}
-    needs: select
+    needs: [controller, select]
     if: needs.select.outputs.ready == 'true' && needs.select.outputs.source_sha == github.sha
     runs-on: ubuntu-26.04
     timeout-minutes: 20
@@ -96,7 +110,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
@@ -134,9 +148,11 @@ jobs:
           path: docs-site/dist
           retention-days: 1
   deploy:
+    env:
+      STEWARD_CONTROLLER_SHA: ${{ needs.controller.outputs.sha }}
     if: needs.select.outputs.ready == 'true' && needs.select.outputs.public_source == 'true'
     name: deploy/${{ needs.select.outputs.input_digest }}
-    needs: [select, build]
+    needs: [controller, select, build]
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     permissions:
@@ -153,7 +169,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0

@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "enabledManagers": [
     "github-actions",
-    "custom.regex",
     "nuget"
   ],
   "automerge": false,
@@ -23,14 +22,6 @@
         ".config/dotnet-tools.json"
       ],
       "enabled": true
-    },
-    {
-      "matchDepNames": [
-        "splrad/steward"
-      ],
-      "groupName": "validated controller",
-      "groupSlug": "validated-controller",
-      "rollbackPrs": false
     },
     {
       "matchManagers": [
@@ -66,23 +57,6 @@
         "github-runner"
       ],
       "enabled": true
-    }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/^\\.github/workflows/(?:steward-release-publish|steward-release-channels|channel-preflight|pages)\\.yml$/"
-      ],
-      "matchStrings": [
-        "repository: splrad/steward\\r?\\n[ \\t]+ref: (?<currentDigest>[a-f0-9]{40})[ \\t]+# (?<currentValue>controller-v[1-9][0-9]*)(?:\\r?\\n|$)",
-        "(?:^|\\n)  STEWARD_CONTROLLER_SHA: (?<currentDigest>[a-f0-9]{40})[ \\t]+# (?<currentValue>controller-v[1-9][0-9]*)(?:\\r?\\n|$)",
-        "uses: splrad/steward(?:/[A-Za-z0-9_.-]+)*@(?<currentDigest>[a-f0-9]{40})[ \\t]+# (?<currentValue>controller-v[1-9][0-9]*)(?:\\r?\\n|$)"
-      ],
-      "depNameTemplate": "splrad/steward",
-      "packageNameTemplate": "https://github.com/splrad/steward.git",
-      "datasourceTemplate": "git-tags",
-      "versioningTemplate": "regex:^controller-v(?<patch>[1-9][0-9]*)$"
     }
   ],
   "prBodyTemplate": "{{{replace \"^([^A-Za-z]*)This PR contains the following updates:\" \"$1### 依赖更新\" table}}}{{{warnings}}}{{{notes}}}{{{replace \"^([^#]*)### Release Notes\" \"$1### 上游发布说明\" changelogs}}}{{{controls}}}{{{footer}}}",
