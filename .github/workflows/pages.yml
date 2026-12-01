@@ -34,7 +34,7 @@ env:
   STEWARD_DOCS_UNIT: ${{ vars.STEWARD_DOCS_UNIT }}
 jobs:
   controller:
-    uses: ./.github/workflows/product-controller.yml
+    uses: $/.github/workflows/product-controller.yml
     permissions:
       actions: read
       contents: read

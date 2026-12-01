@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   controller:
-    uses: ./.github/workflows/product-controller.yml
+    uses: $/.github/workflows/product-controller.yml
     permissions:
       actions: read
       contents: read
