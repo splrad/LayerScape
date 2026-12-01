@@ -11,6 +11,8 @@ jobs:
     if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: windows-2025
     timeout-minutes: 45
+    outputs:
+      diagnostics-id: ${{ steps.diagnostics.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,12 +78,24 @@ jobs:
             throw 'Cobertura XML has no line data for src/AFR.Deployer/Services/UpdateCheckService.cs. See the coverage collection step.'
           }
           $report = Join-Path $directory 'report'
-          dotnet tool run reportgenerator "-reports:$coverage" "-targetdir:$report" '-reporttypes:MarkdownSummaryGithub;Html' '-filefilters:+*UpdateCheckService.cs'
+          $relativeSource = 'src/AFR.Deployer/Services/UpdateCheckService.cs'
+          $source = (Resolve-Path -LiteralPath $relativeSource).Path
+          dotnet tool run reportgenerator "-reports:$coverage" "-targetdir:$report" '-reporttypes:MarkdownSummaryGithub;Html;Cobertura' "-filefilters:+$source"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          'Coverage for `src/AFR.Deployer/Services/UpdateCheckService.cs`.' >> $env:GITHUB_STEP_SUMMARY
+          # The exact file filter includes nested classes. GitHub matches their lines by repository-relative path.
+          $filtered = Join-Path $report 'Cobertura.xml'
+          [xml]$native = Get-Content -LiteralPath $filtered -Raw
+          if ([int]$native.DocumentElement.GetAttribute('lines-valid') -le 0) { throw "No coverable lines for $relativeSource." }
+          foreach ($class in $native.SelectNodes('/coverage/packages/package/classes/class')) {
+            $class.SetAttribute('filename', $relativeSource)
+          }
+          $native.SelectSingleNode('/coverage/sources').RemoveAll()
+          $native.Save($filtered)
+          '### `UpdateCheckService.cs` 更新检查行覆盖率' >> $env:GITHUB_STEP_SUMMARY
           '' >> $env:GITHUB_STEP_SUMMARY
           Get-Content -LiteralPath (Join-Path $report 'SummaryGithub.md') -Raw >> $env:GITHUB_STEP_SUMMARY
       - name: Upload update-check diagnostics
+        id: diagnostics
         if: ${{ !cancelled() && (steps.update-check.outcome == 'success' || steps.update-check.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -91,3 +105,26 @@ jobs:
             ${{ runner.temp }}/update-check/report
             ${{ runner.temp }}/update-check/update-check.log
           if-no-files-found: error
+  coverage:
+    name: 上传更新检查行覆盖率
+    needs: build
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      code-quality: write
+    steps:
+      - name: 下载本次构建的覆盖率报告
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.diagnostics-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/update-check
+      - name: 提交 UpdateCheckService.cs 行覆盖率
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        with:
+          file: ${{ runner.temp }}/update-check/report/Cobertura.xml
+          language: 'C#'
+          label: code-coverage/update-check
