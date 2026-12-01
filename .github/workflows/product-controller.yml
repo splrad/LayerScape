@@ -1,0 +1,39 @@
+name: Resolve product controller
+on:
+  workflow_call:
+    inputs:
+      frozen_sha:
+        type: string
+        required: false
+    outputs:
+      sha:
+        value: ${{ jobs.resolve.outputs.sha }}
+permissions:
+  actions: read
+  contents: read
+jobs:
+  resolve:
+    name: Resolve product controller
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.select.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: splrad/steward
+          ref: steward/validated-controller
+          persist-credentials: false
+      - id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROZEN_SHA: ${{ inputs.frozen_sha }}
+        run: node scripts/product-controller.mjs
+      - name: Record selected controller for this run
+        if: steps.select.outputs.record == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: steward-controller-${{ github.run_id }}
+          path: ${{ runner.temp }}/controller-receipt.json
+          if-no-files-found: error
+          retention-days: 90

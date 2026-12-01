@@ -36,7 +36,15 @@ concurrency:
   queue: max
   cancel-in-progress: false
 jobs:
+  controller:
+    uses: $/.github/workflows/product-controller.yml
+    permissions:
+      actions: read
+      contents: read
+    with:
+      frozen_sha: ${{ inputs.controller_sha }}
   source-check:
+    needs: controller
     if: github.repository == 'splrad/LayerScape' && github.repository_id == '1187527897'
     runs-on: windows-2025
     timeout-minutes: 10
@@ -57,7 +65,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -74,7 +82,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -109,7 +117,7 @@ jobs:
           node controller/packages/runner/dist/index.js release-pipeline channel-source --inputs inputs.json --state-dir state --controller-dir controller --stage source --output selection.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
   admit:
-    needs: source-check
+    needs: [controller, source-check]
     if: inputs.mode != 'observe'
     runs-on: windows-2025
     timeout-minutes: 15
@@ -122,7 +130,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -139,7 +147,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -181,6 +189,7 @@ jobs:
   channel-prepare:
     name: channel-prepare
     needs:
+      - controller
       - source-check
       - admit
     if: inputs.mode != 'observe'
@@ -210,7 +219,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -227,7 +236,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -348,7 +357,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
   observe:
     name: observe
-    needs: source-check
+    needs: [controller, source-check]
     if: inputs.mode == 'observe'
     runs-on: windows-2025
     timeout-minutes: 5
@@ -368,7 +377,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -385,7 +394,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -513,6 +522,7 @@ jobs:
   ghcr-assets-submit:
     name: submit/ghcr-assets/${{ matrix.unitId }}
     needs:
+      - controller
       - source-check
       - admit
       - channel-prepare
@@ -538,7 +548,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -555,7 +565,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -697,6 +707,7 @@ jobs:
   winget-submit:
     name: submit/winget/${{ matrix.unitId }}
     needs:
+      - controller
       - source-check
       - admit
       - channel-prepare
@@ -722,7 +733,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -739,7 +750,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -961,6 +972,7 @@ jobs:
   ghcr-assets-verify:
     name: verify/ghcr-assets/${{ matrix.unitId }}
     needs:
+      - controller
       - source-check
       - admit
       - channel-prepare
@@ -983,7 +995,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -1000,7 +1012,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
@@ -1136,6 +1148,7 @@ jobs:
   winget-verify:
     name: verify/winget/${{ matrix.unitId }}
     needs:
+      - controller
       - source-check
       - admit
       - channel-prepare
@@ -1158,7 +1171,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: splrad/steward
-          ref: 6f3507f83cdbaa127d5a056dd1dcc909463772ff # controller-v58
+          ref: ${{ needs.controller.outputs.sha }}
           path: controller
           persist-credentials: false
       - name: Enable Git long paths
@@ -1175,7 +1188,7 @@ jobs:
           MISE_SAFE: "1"
           MISE_NODE_COMPILE: "false"
         with:
-          version: 2026.11.16
+          version: 2026.12.0
           working_directory: controller
           install_args: --locked
           cache: false
