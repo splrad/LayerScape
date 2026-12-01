@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   controller:
-    uses: splrad/steward/.github/workflows/product-controller.yml@steward/validated-controller
+    uses: ./.github/workflows/product-controller.yml
     permissions:
       actions: read
       contents: read
