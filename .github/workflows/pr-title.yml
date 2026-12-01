@@ -7,7 +7,7 @@ permissions:
 jobs:
   semantic:
     name: Check title
-    uses: splrad/steward/.github/workflows/pr-title-reusable.yml@00856a781734093178d58cf8d2bebd2468d11a91
+    uses: splrad/steward/.github/workflows/pr-title-reusable.yml@ab7da2cd18d02a82805d6ad39061fd9612da9b57
   title:
     name: SPLRAD PR Title
     needs: semantic
