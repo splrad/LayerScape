@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "repositoryId": 1187527897,
   "defaultBranch": "main",
-  "revision": 114,
+  "revision": 115,
   "releaseAdoption": {
     "prNumber": 176,
     "sourceSha": "de10de20b5405d764bfda731ed91d11ac56b5b2c"
@@ -23,7 +23,7 @@
     "observedLabelEventIds": [],
     "pendingWrite": null
   },
-  "nextCheckAt": null,
+  "nextCheckAt": "2026-12-01T14:57:41.000Z",
   "lastProgressAt": "2026-11-23T19:06:50.341Z",
   "lastErrorCode": null
 }
