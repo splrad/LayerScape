@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
     "@astrojs/markdown-remark": "7.3.10",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "github-slugger": "2.0.0",
     "parse-srcset": "1.0.2",
     "parse5": "8.1.1",
