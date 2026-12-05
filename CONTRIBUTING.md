@@ -125,7 +125,7 @@ git checkout -b docs/contributing origin/main
 
 如果使用 Visual Studio：
 
-1. 打开根目录 [CADFontAutoReplace.slnx](CADFontAutoReplace.slnx)。
+1. 打开根目录 [LayerScape.slnx](LayerScape.slnx)。
 2. 在 Solution Explorer 中找到目标项目，例如 `AFR-ACAD2026` 或 `AFR.Deployer`。
 3. 右键项目选择 `Build`；需要全量检查时，使用菜单 `Build` > `Build Solution`。
 4. 构建失败时先看 `Error List` 和 `Output` 窗口，确认缺少的是 SDK、工作负载、NuGet 还原，还是代码编译错误。
@@ -140,7 +140,7 @@ dotnet build src/AutoCAD/AFR-ACAD20XX/AFR-ACAD20XX.csproj
 dotnet build src/AFR.Deployer/AFR.Deployer.csproj
 
 # 构建整个解决方案
-dotnet build CADFontAutoReplace.slnx
+dotnet build LayerScape.slnx
 ```
 
 如果你只改文档，不需要构建整个解决方案，运行下面命令即可：
@@ -253,7 +253,7 @@ artifacts\bin\AFR-ACAD2026\debug\AFR-ACAD2026.dll
 
 适合需要断点调试的插件改动。
 
-1. 打开根目录 [CADFontAutoReplace.slnx](CADFontAutoReplace.slnx)。
+1. 打开根目录 [LayerScape.slnx](LayerScape.slnx)。
 2. 找到与你 AutoCAD 版本一致的 `AFR-ACAD20XX` 工程。
 3. 将该工程设为启动项目。
 4. 检查 `Properties/launchSettings.json` 中的 `executablePath` 是否指向本机 `acad.exe`。
@@ -587,7 +587,7 @@ dotnet build src/AFR.Deployer/AFR.Deployer.csproj
 | 文档 | `git diff --check` |
 | 单个插件版本 | `dotnet build src/AutoCAD/AFR-ACAD20XX/AFR-ACAD20XX.csproj` |
 | 部署器 | `dotnet build src/AFR.Deployer/AFR.Deployer.csproj` |
-| 跨项目共享代码 | `dotnet build CADFontAutoReplace.slnx` |
+| 跨项目共享代码 | `dotnet build LayerScape.slnx` |
 
 命令改动检查`CommandNames.cs`、`CommandMethod`和`CommandClass`并在对应AutoCAD命令行验证。Hook改动确认真实`HookHandler`命中和重定向。部署器改动检查安装、卸载、字体释放、AWS回滚和状态刷新。
 

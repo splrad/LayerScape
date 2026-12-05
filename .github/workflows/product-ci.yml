@@ -29,9 +29,9 @@ jobs:
           dotnet-version: ${{ steps.test-runtime.outputs.channel }}
           global-json-file: global.json
       - name: Restore locked dependencies
-        run: dotnet restore CADFontAutoReplace.slnx --locked-mode
+        run: dotnet restore LayerScape.slnx --locked-mode
       - name: Build release configuration
-        run: dotnet build CADFontAutoReplace.slnx --configuration Release --no-restore
+        run: dotnet build LayerScape.slnx --configuration Release --no-restore
       - name: Restore coverage tools
         run: dotnet tool restore
       - name: Restore locked update-check test dependencies
