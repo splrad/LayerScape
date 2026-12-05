@@ -157,7 +157,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet run --project tools/UpdateCheck.Tests/UpdateCheck.Tests.csproj --configuration Release --no-restore
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet restore CADFontAutoReplace.slnx --locked-mode
+          dotnet restore LayerScape.slnx --locked-mode
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           pwsh -NoProfile -File ./tools/Publish-ReleaseAssets.ps1 -OutputDirectory $assets.FullName -RequestedVersion $env:RELEASE_VERSION
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
