@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.2](https://github.com/splrad/LayerScape/compare/v1.1.1...v1.1.2) (2026-12-11)
+
+
+### 维护
+
+* **actions:** Bump jdx/mise-action from 5.3.0 to 5.5.0 ([#295](https://github.com/splrad/LayerScape/issues/295)) ([b0b6a38](https://github.com/splrad/LayerScape/commit/b0b6a380ed47d41f6d7320bd8acc3c026fda5cf9))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.2 ([#292](https://github.com/splrad/LayerScape/issues/292)) ([698270b](https://github.com/splrad/LayerScape/commit/698270b9b93c494d26ac675d2f2e519273b42a47))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.3 ([#297](https://github.com/splrad/LayerScape/issues/297)) ([c2d19a4](https://github.com/splrad/LayerScape/commit/c2d19a42926905fae4e4ca8e36a610ccf9b80b62))
+* **deps:** update dependency jdx/mise to v2026.12.1 ([#289](https://github.com/splrad/LayerScape/issues/289)) ([be2cd34](https://github.com/splrad/LayerScape/commit/be2cd343e89fb5eef3e35672193175e3f10cce90))
+* **deps:** update dependency jdx/mise to v2026.12.3 ([#291](https://github.com/splrad/LayerScape/issues/291)) ([1b11bb1](https://github.com/splrad/LayerScape/commit/1b11bb13e2cfda76b6b2131fbfc48ad15de22c1c))
+* **deps:** update dependency jdx/mise to v2026.12.4 ([#298](https://github.com/splrad/LayerScape/issues/298)) ([ba1dedd](https://github.com/splrad/LayerScape/commit/ba1deddaee602fbf91769fd76c81963e89ee99f3))
+* **deps:** update dependency jdx/mise to v2026.12.5 ([#299](https://github.com/splrad/LayerScape/issues/299)) ([aee0915](https://github.com/splrad/LayerScape/commit/aee09159165940848e5f3f8bc9a9dc1ab7bf2591))
+* **deps:** update dependency jdx/mise to v2026.12.6 ([#300](https://github.com/splrad/LayerScape/issues/300)) ([f12a03c](https://github.com/splrad/LayerScape/commit/f12a03c09bc81829b5ac7b52d22956d1812cd0a5))
+* **deps:** 更新文档站 SVG 优化依赖 css-what ([#301](https://github.com/splrad/LayerScape/issues/301)) ([d7ad7e8](https://github.com/splrad/LayerScape/commit/d7ad7e850e1f3d59f59d7e6469ba593b1802dea7))
+* **deps:** 统一依赖更新时间为北京时间 ([#294](https://github.com/splrad/LayerScape/issues/294)) ([dae94ac](https://github.com/splrad/LayerScape/commit/dae94ac49f321cf606fa512c654aae113e6a9511))
+* **npm:** Bump astro from 7.4.13 to 7.4.14 in /docs-site ([#296](https://github.com/splrad/LayerScape/issues/296)) ([ecd5027](https://github.com/splrad/LayerScape/commit/ecd502796e85189224c3697fa869145803d531b3))
+* 重命名 LayerScape 解决方案并忽略本地 VS Code 配置 ([#293](https://github.com/splrad/LayerScape/issues/293)) ([a40f51e](https://github.com/splrad/LayerScape/commit/a40f51e24c1c359ca390ed61d580b8b8636124a8))
+
 ## [1.1.1](https://github.com/splrad/LayerScape/compare/v1.1.0...v1.1.1) (2026-12-01)
 
 
