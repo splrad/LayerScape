@@ -21,5 +21,10 @@
     "remark-stringify": "11.0.0",
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "^8.1.0"
+    }
   }
 }
