@@ -68,12 +68,12 @@ jobs:
       - name: Verify and select the recorded controller
         working-directory: controller
         run: node scripts/product-controller.mjs checkout
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
           MISE_SAFE: '1'
           MISE_NODE_COMPILE: 'false'
         with:
-          version: 2026.12.7
+          version: 2026.12.10
           working_directory: controller
           install_args: --locked
           cache: false
@@ -121,12 +121,12 @@ jobs:
       - name: Verify and select the recorded controller
         working-directory: controller
         run: node scripts/product-controller.mjs checkout
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
           MISE_SAFE: '1'
           MISE_NODE_COMPILE: 'false'
         with:
-          version: 2026.12.7
+          version: 2026.12.10
           working_directory: controller
           install_args: --locked node
           cache: false
@@ -184,12 +184,12 @@ jobs:
       - name: Verify and select the recorded controller
         working-directory: controller
         run: node scripts/product-controller.mjs checkout
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
           MISE_SAFE: '1'
           MISE_NODE_COMPILE: 'false'
         with:
-          version: 2026.12.7
+          version: 2026.12.10
           working_directory: controller
           install_args: --locked
           cache: false
