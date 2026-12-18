@@ -10,17 +10,17 @@
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "u0WnRcZgBZYHlVFpbe/3Adpmb9rmNJ8/fmEwqc/xjB7fFppq+gfaLJd3Sdaw+J02zV0eP/T9dneQ3Dv5jWw6bw=="
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "Q9Ipt6b/cL2Kf6bxu432xjUUccvzBcsUq/4Ki8a+ZcDvs2Vz4U4jmVzt/iOKfFooEXmiLS4NQPgp/GmOny8y/Q=="
       },
       "System.Management": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "8x+8Jt/ASauIThRh7yT+kwiR7xmWbPMtTJ3p36EalBuOQZsq6NCqVejO3tlXaYQGb337zOATzrBqAzLgLa86Cg==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "jHh/AtKO2R9moMhMPHVSXVzF65iJdVHvLS8Fx7o8lGU41iveMNxUR5GPMSNR6BwC5UMcBAExcd8jai7//pYMrA==",
         "dependencies": {
-          "System.CodeDom": "11.0.0"
+          "System.CodeDom": "11.0.1"
         }
       },
       "WPF-UI": {
@@ -34,8 +34,8 @@
       },
       "System.CodeDom": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "jhvI5UbF+HuOQ5k8lyNQN+pM6fn7OSWmVK99qK+EvepjY6Ec+lg3039rvgpvXw+cT135xtzfoPpLbqppois5XA=="
+        "resolved": "11.0.1",
+        "contentHash": "HmNWjxIvpzEZk4vURHjoR2bEEGRrwBuHxAvFpvIqM/2piBGAXa09667DVyMEAFwQ5iq7C5U995VvD1VG0W0ApQ=="
       },
       "WPF-UI.Abstractions": {
         "type": "Transitive",
@@ -46,11 +46,11 @@
     "net10.0-windows7.0/win-x64": {
       "System.Management": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "8x+8Jt/ASauIThRh7yT+kwiR7xmWbPMtTJ3p36EalBuOQZsq6NCqVejO3tlXaYQGb337zOATzrBqAzLgLa86Cg==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "jHh/AtKO2R9moMhMPHVSXVzF65iJdVHvLS8Fx7o8lGU41iveMNxUR5GPMSNR6BwC5UMcBAExcd8jai7//pYMrA==",
         "dependencies": {
-          "System.CodeDom": "11.0.0"
+          "System.CodeDom": "11.0.1"
         }
       }
     }

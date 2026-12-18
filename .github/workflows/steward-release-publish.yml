@@ -58,12 +58,12 @@ jobs:
           path: state
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca
         env:
           MISE_SAFE: '1'
           MISE_NODE_COMPILE: 'false'
         with:
-          version: 2026.12.0
+          version: 2026.12.11
           working_directory: controller
           install_args: --locked
           cache: false
@@ -157,7 +157,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet run --project tools/UpdateCheck.Tests/UpdateCheck.Tests.csproj --configuration Release --no-restore
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet restore CADFontAutoReplace.slnx --locked-mode
+          dotnet restore LayerScape.slnx --locked-mode
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           pwsh -NoProfile -File ./tools/Publish-ReleaseAssets.ps1 -OutputDirectory $assets.FullName -RequestedVersion $env:RELEASE_VERSION
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
