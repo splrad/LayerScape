@@ -58,7 +58,7 @@ jobs:
           path: state
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28
         env:
           MISE_SAFE: '1'
           MISE_NODE_COMPILE: 'false'
