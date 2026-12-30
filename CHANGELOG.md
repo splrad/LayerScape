@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.1.2](https://github.com/splrad/LayerScape/compare/v1.1.1...v1.1.2) (2026-12-30)
+
+
+### 维护
+
+* **actions:** Bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 ([#314](https://github.com/splrad/LayerScape/issues/314)) ([41b317e](https://github.com/splrad/LayerScape/commit/41b317eb9209aacc7b4170ac4ae3bacd28029de2))
+* **actions:** Bump jdx/mise-action from 5.3.0 to 5.5.0 ([#295](https://github.com/splrad/LayerScape/issues/295)) ([b0b6a38](https://github.com/splrad/LayerScape/commit/b0b6a380ed47d41f6d7320bd8acc3c026fda5cf9))
+* **actions:** Bump jdx/mise-action from 5.5.0 to 5.6.0 ([#304](https://github.com/splrad/LayerScape/issues/304)) ([f80dd46](https://github.com/splrad/LayerScape/commit/f80dd46440de449e4dad9058e2ef711e586f96cb))
+* **actions:** Bump jdx/mise-action from 5.6.0 to 5.6.2 ([#313](https://github.com/splrad/LayerScape/issues/313)) ([b9671fa](https://github.com/splrad/LayerScape/commit/b9671fa382527cdb3815a50641e530adfe7b88de))
+* **actions:** Bump jdx/mise-action from 5.6.2 to 5.7.0 ([#322](https://github.com/splrad/LayerScape/issues/322)) ([2f31e2b](https://github.com/splrad/LayerScape/commit/2f31e2b9acd89c1164a0cf93639c4475386400de))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.2 ([#292](https://github.com/splrad/LayerScape/issues/292)) ([698270b](https://github.com/splrad/LayerScape/commit/698270b9b93c494d26ac675d2f2e519273b42a47))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.3 ([#297](https://github.com/splrad/LayerScape/issues/297)) ([c2d19a4](https://github.com/splrad/LayerScape/commit/c2d19a42926905fae4e4ca8e36a610ccf9b80b62))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.4 ([#318](https://github.com/splrad/LayerScape/issues/318)) ([8238509](https://github.com/splrad/LayerScape/commit/8238509058fb6d506d38f494e1ffc6861def4c85))
+* **deps:** update dependency dotnet-reportgenerator-globaltool to v5.6.5 ([#325](https://github.com/splrad/LayerScape/issues/325)) ([f3ea080](https://github.com/splrad/LayerScape/commit/f3ea080844e3df5e72a137db2402f912b9b5efe9))
+* **deps:** update dependency jdx/mise to v2026.12.1 ([#289](https://github.com/splrad/LayerScape/issues/289)) ([be2cd34](https://github.com/splrad/LayerScape/commit/be2cd343e89fb5eef3e35672193175e3f10cce90))
+* **deps:** update dependency jdx/mise to v2026.12.10 ([#308](https://github.com/splrad/LayerScape/issues/308)) ([d573df0](https://github.com/splrad/LayerScape/commit/d573df0821fbc1a1db3ce3fdb6a295e82c9fc78f))
+* **deps:** update dependency jdx/mise to v2026.12.11 ([#310](https://github.com/splrad/LayerScape/issues/310)) ([5a15ba6](https://github.com/splrad/LayerScape/commit/5a15ba688785b047052b3c74ff733ec4029e39e5))
+* **deps:** update dependency jdx/mise to v2026.12.12 ([#311](https://github.com/splrad/LayerScape/issues/311)) ([0ab690e](https://github.com/splrad/LayerScape/commit/0ab690e9fdb6410fa3e9c43dd839353b30cdec37))
+* **deps:** update dependency jdx/mise to v2026.12.14 ([#312](https://github.com/splrad/LayerScape/issues/312)) ([723706e](https://github.com/splrad/LayerScape/commit/723706ee66f8db09281425aa999933756e05649e))
+* **deps:** update dependency jdx/mise to v2026.12.15 ([#317](https://github.com/splrad/LayerScape/issues/317)) ([fe69db9](https://github.com/splrad/LayerScape/commit/fe69db9603bc3d1a89ce33286c452d4e1e6f85df))
+* **deps:** update dependency jdx/mise to v2026.12.19 ([#320](https://github.com/splrad/LayerScape/issues/320)) ([2fde6dd](https://github.com/splrad/LayerScape/commit/2fde6dddf8d52639eb1bddc780f54c6ff0715ba9))
+* **deps:** update dependency jdx/mise to v2026.12.22 ([#321](https://github.com/splrad/LayerScape/issues/321)) ([dfe67b5](https://github.com/splrad/LayerScape/commit/dfe67b54ad432e95d96517616531351d142d3f08))
+* **deps:** update dependency jdx/mise to v2026.12.3 ([#291](https://github.com/splrad/LayerScape/issues/291)) ([1b11bb1](https://github.com/splrad/LayerScape/commit/1b11bb13e2cfda76b6b2131fbfc48ad15de22c1c))
+* **deps:** update dependency jdx/mise to v2026.12.4 ([#298](https://github.com/splrad/LayerScape/issues/298)) ([ba1dedd](https://github.com/splrad/LayerScape/commit/ba1deddaee602fbf91769fd76c81963e89ee99f3))
+* **deps:** update dependency jdx/mise to v2026.12.5 ([#299](https://github.com/splrad/LayerScape/issues/299)) ([aee0915](https://github.com/splrad/LayerScape/commit/aee09159165940848e5f3f8bc9a9dc1ab7bf2591))
+* **deps:** update dependency jdx/mise to v2026.12.6 ([#300](https://github.com/splrad/LayerScape/issues/300)) ([f12a03c](https://github.com/splrad/LayerScape/commit/f12a03c09bc81829b5ac7b52d22956d1812cd0a5))
+* **deps:** update dependency jdx/mise to v2026.12.7 ([#302](https://github.com/splrad/LayerScape/issues/302)) ([3b53d27](https://github.com/splrad/LayerScape/commit/3b53d27d1ed1f863b65cee49da0fe5a50ac739db))
+* **deps:** 更新文档站 SVG 优化依赖 css-what ([#301](https://github.com/splrad/LayerScape/issues/301)) ([d7ad7e8](https://github.com/splrad/LayerScape/commit/d7ad7e850e1f3d59f59d7e6469ba593b1802dea7))
+* **deps:** 统一依赖更新时间为北京时间 ([#294](https://github.com/splrad/LayerScape/issues/294)) ([dae94ac](https://github.com/splrad/LayerScape/commit/dae94ac49f321cf606fa512c654aae113e6a9511))
+* **npm:** Bump @astrojs/markdown-remark from 7.3.10 to 7.4.0 in /docs-site ([#306](https://github.com/splrad/LayerScape/issues/306)) ([3fa2ba6](https://github.com/splrad/LayerScape/commit/3fa2ba6d6d59428b21e710171f57c2d5d1cf16f4))
+* **npm:** Bump @astrojs/starlight from 0.43.2 to 0.43.3 in /docs-site ([#316](https://github.com/splrad/LayerScape/issues/316)) ([9a378fd](https://github.com/splrad/LayerScape/commit/9a378fd94b47e13eb201ae5a8a2563ae99f14883))
+* **npm:** Bump @astrojs/starlight from 0.43.3 to 0.43.4 in /docs-site ([#324](https://github.com/splrad/LayerScape/issues/324)) ([87046a6](https://github.com/splrad/LayerScape/commit/87046a69b2af6430cbfe7bbfa60ad0980313fe14))
+* **npm:** Bump astro from 7.4.13 to 7.4.14 in /docs-site ([#296](https://github.com/splrad/LayerScape/issues/296)) ([ecd5027](https://github.com/splrad/LayerScape/commit/ecd502796e85189224c3697fa869145803d531b3))
+* **npm:** Bump astro from 7.4.14 to 7.5.1 in /docs-site ([#307](https://github.com/splrad/LayerScape/issues/307)) ([e7bcd97](https://github.com/splrad/LayerScape/commit/e7bcd9748ff4ed19dcf399128f404ee720a5f9d1))
+* **npm:** Bump astro from 7.5.1 to 7.5.2 in /docs-site ([#315](https://github.com/splrad/LayerScape/issues/315)) ([859be45](https://github.com/splrad/LayerScape/commit/859be45b71f71efbb83c76efe9a26112458ab5a2))
+* **npm:** Bump astro from 7.5.2 to 7.5.3 in /docs-site ([#323](https://github.com/splrad/LayerScape/issues/323)) ([9512d8b](https://github.com/splrad/LayerScape/commit/9512d8bebf1b6da289a9df3abc7ceca050adbe24))
+* **npm:** Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs-site ([#319](https://github.com/splrad/LayerScape/issues/319)) ([d01b246](https://github.com/splrad/LayerScape/commit/d01b246386baa124bf5918c548cf81a4288f415a))
+* **npm:** Bump semver from 7.8.5 to 7.8.6 in /docs-site ([#309](https://github.com/splrad/LayerScape/issues/309)) ([44b2561](https://github.com/splrad/LayerScape/commit/44b2561b8147d4ac7225eee51ddb62596ad06539))
+* **nuget:** Bump the dotnet-dependencies group with 1 update ([#303](https://github.com/splrad/LayerScape/issues/303)) ([682433a](https://github.com/splrad/LayerScape/commit/682433a2dc43917eab9e752e6481e353cec90eee))
+* **sdk:** Bump dotnet-sdk from 11.0.100 to 11.0.101 ([#305](https://github.com/splrad/LayerScape/issues/305)) ([254c4ff](https://github.com/splrad/LayerScape/commit/254c4ffc4322ac2f9f9955037721118fcf6f4f7c))
+* 重命名 LayerScape 解决方案并忽略本地 VS Code 配置 ([#293](https://github.com/splrad/LayerScape/issues/293)) ([a40f51e](https://github.com/splrad/LayerScape/commit/a40f51e24c1c359ca390ed61d580b8b8636124a8))
+
 ## [1.1.1](https://github.com/splrad/LayerScape/compare/v1.1.0...v1.1.1) (2026-12-01)
 
 
